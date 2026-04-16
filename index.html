@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formación Circular en Tantra — Ximena Pereira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #FAF5F1;
+      --blush:      #F0E4DC;
+      --rose:       #C4A09A;
+      --rose-dark:  #9E6E68;
+      --rose-deep:  #7A4E4A;
+      --charcoal:   #1A1210;
+      --warm-gray:  #7A6B65;
+      --gold:       #C9A97A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      color: var(--charcoal);
+      background: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR PERSONALIZADO ── */
+    body { cursor: none; }
+    #cursor {
+      width: 8px; height: 8px;
+      background: var(--rose);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, background 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(196,160,154,0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    a:hover ~ #cursor, button:hover ~ #cursor { transform: translate(-50%,-50%) scale(2.5); }
+
+    /* ── REVEAL ON SCROLL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-4 { transition-delay: 0.5s; }
+
+    /* ── SHARED ── */
+    .section { padding: 120px 24px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .container-wide { max-width: 1160px; margin: 0 auto; }
+    .tag {
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      display: block;
+    }
+    .divider-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--rose), transparent);
+      margin: 28px auto;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 100px 24px 80px;
+    }
+
+    /* Fondo animado */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+    .hero-bg canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+    }
+    /* Orbs de luz */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0;
+      animation: orbFloat 12s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(196,160,154,0.25) 0%, transparent 70%);
+      top: -15%; left: -10%;
+      animation-delay: 0s; animation-duration: 14s;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(122,78,74,0.2) 0%, transparent 70%);
+      bottom: -10%; right: -5%;
+      animation-delay: -5s; animation-duration: 18s;
+    }
+    .orb-3 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(201,169,122,0.15) 0%, transparent 70%);
+      top: 40%; left: 50%;
+      animation-delay: -9s; animation-duration: 16s;
+    }
+    @keyframes orbFloat {
+      0%   { opacity: 0; transform: scale(0.8) translate(0, 0); }
+      20%  { opacity: 1; }
+      50%  { transform: scale(1.1) translate(30px, -20px); }
+      80%  { opacity: 0.8; }
+      100% { opacity: 0; transform: scale(0.9) translate(-20px, 30px); }
+    }
+
+    /* Líneas de partículas */
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(196,160,154,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,160,154,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift {
+      0%   { transform: translate(0, 0); }
+      100% { transform: translate(80px, 80px); }
+    }
+
+    /* Gradiente velo inferior */
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26,18,16,0.3) 0%,
+        rgba(26,18,16,0) 30%,
+        rgba(26,18,16,0) 60%,
+        rgba(26,18,16,0.7) 100%
+      );
+    }
+
+    /* Contenido del hero */
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-size: 9px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 10vw, 110px);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 1.2s 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--rose);
+      display: block;
+      font-size: clamp(60px, 11vw, 130px);
+      letter-spacing: 2px;
+    }
+    .hero-subtitle {
+      font-size: clamp(13px, 1.8vw, 16px);
+      color: rgba(250,245,241,0.85);
+      max-width: 420px;
+      margin: 32px auto 56px;
+      letter-spacing: 0.5px;
+      line-height: 1.9;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 1s 0.8s forwards;
+    }
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s 1s forwards;
+      margin-bottom: 80px; /* espacio para que el scroll indicator no tape los botones */
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botones */
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 48px;
+      background: var(--rose);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover { background: var(--rose-dark); }
+    .btn-primary:hover::after { opacity: 1; }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 15px 40px;
+      border: 1px solid rgba(196,160,154,0.5);
+      color: rgba(250,245,241,0.7);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-ghost:hover { border-color: var(--rose); color: var(--cream); }
+
+    /* Animación sutil hero title */
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero-title { animation: fadeUp 1.2s 0.5s forwards, heroFloat 7s 2s ease-in-out infinite; }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 0; right: 0;           /* ocupa todo el ancho */
+      display: flex;
+      flex-direction: column;
+      align-items: center;         /* centra horizontalmente */
+      gap: 10px;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1s 1.4s forwards;
+      pointer-events: none;
+    }
+    .scroll-label {
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(196,160,154,0.75);
+    }
+    .scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, var(--rose), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.7); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ════════════════════════════════
+       FRASE MARQUEE
+    ════════════════════════════════ */
+    .marquee-section {
+      background: var(--rose);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 25s linear infinite;
+    }
+    .marquee-item {
+      flex-shrink: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(250,245,241,0.9);
+      padding: 0 40px;
+    }
+    .marquee-sep {
+      flex-shrink: 0;
+      color: rgba(250,245,241,0.4);
+      align-self: center;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ════════════════════════════════
+       INTRO
+    ════════════════════════════════ */
+    #intro {
+      background: var(--cream);
+      text-align: center;
+    }
+    .intro-question {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 5vw, 58px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+    .intro-body {
+      font-size: 15px;
+      color: #5A4E4A;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      line-height: 1.9;
+    }
+    .for-whom {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: #E8D5CC;
+      margin-top: 64px;
+    }
+    .for-whom-item {
+      background: var(--cream);
+      padding: 36px 28px;
+      text-align: left;
+      font-size: 14px;
+      color: #3D3330;
+      line-height: 1.7;
+      position: relative;
+      transition: background 0.4s;
+    }
+    .for-whom-item:hover { background: var(--blush); }
+    .for-whom-item::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    /* ════════════════════════════════
+       CIRCULAR
+    ════════════════════════════════ */
+    #circular {
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    #circular::before {
+      content: 'O';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 700px;
+      font-weight: 300;
+      color: rgba(196,160,154,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -20px;
+    }
+    #circular .section-title { color: #FAF5F1; }
+    #circular .intro-body { color: rgba(250,245,241,0.88); }
+    .circular-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 56px;
+      position: relative;
+    }
+    .cpill {
+      padding: 12px 28px;
+      border: 1px solid rgba(196,160,154,0.35);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(250,245,241,0.78);
+      text-transform: uppercase;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+      cursor: default;
+    }
+    .cpill:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      background: rgba(196,160,154,0.05);
+    }
+
+    /* ════════════════════════════════
+       MÓDULOS CARRUSEL
+    ════════════════════════════════ */
+    #modulos {
+      background: #F7F0EB;
+      text-align: center;
+      padding-bottom: 80px;
+    }
+    #modulos .section-title { color: var(--charcoal); }
+
+    .carousel-outer {
+      position: relative;
+      margin-top: 64px;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+    /* fade edges */
+    .carousel-outer::before,
+    .carousel-outer::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .carousel-outer::before {
+      left: 0;
+      background: linear-gradient(to right, #F7F0EB, transparent);
+    }
+    .carousel-outer::after {
+      right: 0;
+      background: linear-gradient(to left, #F7F0EB, transparent);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+      will-change: transform;
+      padding: 8px 4px 16px;
+    }
+
+    .card {
+      flex: 0 0 calc(33.333% - 16px);
+      min-width: 280px;
+      background: #fff;
+      padding: 52px 40px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(26,18,16,0.06);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--rose), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(26,18,16,0.12); }
+    .card:hover::before { transform: scaleX(1); }
+
+    .card-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 300;
+      color: var(--blush);
+      line-height: 1;
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+    }
+    .card-mod {
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: #4A3E3A;
+      line-height: 1.85;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #F0E4DC;
+      padding-bottom: 24px;
+    }
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-list li {
+      font-size: 12px;
+      color: #5C4E4A;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .card-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--rose);
+    }
+
+    /* Navegación */
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .nav-btn {
+      width: 48px; height: 48px;
+      border: 1px solid var(--rose);
+      background: transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--rose);
+      font-size: 18px;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+    }
+    .nav-btn:hover { background: var(--rose); color: #fff; transform: scale(1.05); }
+    .carousel-dots { display: flex; gap: 8px; }
+    .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #DDD0CA;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .dot.active { background: var(--rose); transform: scale(1.4); }
+
+    /* ════════════════════════════════
+       FORMATO
+    ════════════════════════════════ */
+    #formato {
+      background: var(--charcoal);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #formato::after {
+      content: '';
+      position: absolute;
+      bottom: -200px; right: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(196,160,154,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #formato .section-title { color: var(--cream); }
+    .formato-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: rgba(196,160,154,0.15);
+      margin-top: 64px;
+      position: relative;
+    }
+    .formato-item {
+      background: var(--charcoal);
+      padding: 52px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+    .formato-item:hover { background: #231A18; }
+    .formato-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .formato-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(250,245,241,0.88);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* ════════════════════════════════
+       SOBRE XIMENA
+    ════════════════════════════════ */
+    #ximena {
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .ximena-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 100px;
+      align-items: center;
+    }
+    .ximena-visual {
+      position: relative;
+    }
+    .ximena-frame {
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, var(--blush) 0%, #E0CEC8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .ximena-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .ximena-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 55%, rgba(26,18,16,0.25) 100%);
+    }
+    /* Decoración geométrica */
+    .ximena-deco {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 120px; height: 120px;
+      border: 1px solid var(--rose);
+      opacity: 0.3;
+    }
+    .ximena-deco-2 {
+      position: absolute;
+      top: -16px; left: -16px;
+      width: 80px; height: 80px;
+      border: 1px solid var(--gold);
+      opacity: 0.25;
+    }
+
+    .ximena-text .tag { margin-bottom: 28px; }
+    .ximena-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .ximena-role {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--rose);
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+    .ximena-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.5;
+      margin-bottom: 32px;
+      position: relative;
+      padding-left: 24px;
+    }
+    .ximena-quote::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 4px; bottom: 4px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--rose), var(--gold));
+    }
+    .ximena-bio {
+      font-size: 14px;
+      color: #4A3E3A;
+      line-height: 1.95;
+    }
+    .ximena-bio p + p { margin-top: 16px; }
+    .ximena-cta {
+      margin-top: 40px;
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rose);
+      padding-bottom: 4px;
+      transition: color 0.3s, border-color 0.3s;
+      margin-right: 28px;
+    }
+    .ximena-cta:hover { color: var(--rose-dark); border-color: var(--rose-dark); }
+
+    .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 40px;
+      padding: 12px 28px;
+      border: 1px solid rgba(196,160,154,0.4);
+      color: var(--warm-gray);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+    .btn-instagram:hover {
+      border-color: var(--rose);
+      color: var(--rose-dark);
+      background: rgba(196,160,154,0.06);
+    }
+    .btn-instagram svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════
+       BENEFICIOS
+    ════════════════════════════════ */
+    #beneficios {
+      background: #F7F0EB;
+      text-align: center;
+    }
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-top: 64px;
+    }
+    .beneficio-card {
+      background: #fff;
+      padding: 48px 32px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s;
+    }
+    .beneficio-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, var(--rose), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .beneficio-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(26,18,16,0.1); }
+    .beneficio-card:hover::after { transform: scaleX(1); }
+    .ben-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--blush);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .ben-title {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .ben-desc {
+      font-size: 13px;
+      color: #4A3E3A;
+      line-height: 1.85;
+    }
+
+    /* ════════════════════════════════
+       CTA FINAL
+    ════════════════════════════════ */
+    #cta {
+      background: var(--charcoal);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-bg-orb {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(196,160,154,0.1) 0%, transparent 60%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: orbPulse 8s ease-in-out infinite;
+    }
+    @keyframes orbPulse {
+      0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.8; }
+      50% { transform: translate(-50%,-50%) scale(1.2); opacity: 0.4; }
+    }
+    .cta-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 7vw, 88px);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.05;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .cta-headline em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .cta-sub {
+      font-size: 16px;
+      color: rgba(250,245,241,0.88);
+      margin-bottom: 20px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.85;
+      position: relative;
+    }
+    .cta-sub-small {
+      font-size: 13px;
+      color: rgba(250,245,241,0.65);
+      margin-bottom: 52px;
+      letter-spacing: 0.5px;
+    }
+    /* Botón WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 52px;
+      background: linear-gradient(135deg, #25D366, #1DA851);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.25);
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(37,211,102,0.35);
+    }
+    .btn-whatsapp svg {
+      width: 20px; height: 20px;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    footer {
+      background: #120D0C;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 8px;
+      color: rgba(250,245,241,0.6);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .footer-role {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: rgba(196,160,154,0.5);
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 840px) {
+      .ximena-inner { grid-template-columns: 1fr; gap: 48px; }
+      .ximena-frame { aspect-ratio: 4/3; }
+    }
+    /* Carrusel responsive: las cards se adaptan al contenedor */
+    @media (max-width: 999px) {
+      .card { flex: 0 0 calc(50% - 12px); min-width: 260px; }
+    }
+    @media (max-width: 639px) {
+      .card { flex: 0 0 calc(100% - 0px); min-width: 0; padding: 36px 28px; }
+      .carousel-outer::before,
+      .carousel-outer::after { width: 0; } /* sin fade en móvil */
+      .hero-title em { font-size: clamp(48px, 14vw, 80px); }
+    }
+    @media (max-width: 440px) {
+      #cursor, #cursor-ring { display: none; }
+      body { cursor: auto; }
+      .btn-instagram { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-veil"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Ximena Pereira · Formadora en Tantra</p>
+    <h1 class="hero-title">
+      Formación<br>
+      <em>Circular</em><br>
+      en Tantra
+    </h1>
+    <p class="hero-subtitle">
+      Un camino personal de reconexión corporal,<br>energética y emocional
+    </p>
+    <div class="hero-cta-group">
+      <a href="#cta" class="btn-primary">Quiero ser parte</a>
+      <a href="#modulos" class="btn-ghost">Ver el programa</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-label">Descubrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- duplicado para loop infinito -->
+    <span class="marquee-item">Cuerpo</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Energía</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Presencia</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Goce</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Consciencia</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Vínculos</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Amor propio</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Placer</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Arraigo</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Libertad</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Cuerpo</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Energía</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Presencia</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Goce</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Consciencia</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Vínculos</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Amor propio</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Placer</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Arraigo</span><span class="marquee-sep">·</span>
+    <span class="marquee-item">Libertad</span><span class="marquee-sep">·</span>
+  </div>
+</div>
+
+
+<!-- ══════════════ INTRO ══════════════ -->
+<section id="intro" class="section">
+  <div class="container" style="text-align:center;">
+    <span class="tag reveal">Una formación para despertar, recordar y habitarte</span>
+    <div class="divider-line reveal reveal-delay-1"></div>
+    <h2 class="intro-question reveal reveal-delay-2">
+      ¿Cuándo fue la última vez<br>que habitaste tu cuerpo<br>sin juzgarlo?
+    </h2>
+    <p class="intro-body reveal reveal-delay-3">
+      Esta formación es una invitación a explorar el cuerpo, el placer, la energía y la consciencia desde el Tantra. Un camino vivencial, íntimo y personal — donde cada módulo abre una puerta distinta hacia ti.
+    </p>
+    <p class="intro-body reveal reveal-delay-4" style="color:#5A4A46; font-style:italic;">
+      No es una formación para guiar a otros. Es un viaje profundo de autoconocimiento.
+    </p>
+    <div class="for-whom reveal">
+      <div class="for-whom-item">Reconectar con el cuerpo y ampliar la sensibilidad</div>
+      <div class="for-whom-item">Liberar bloqueos y explorar la energía femenina y masculina</div>
+      <div class="for-whom-item">Mejorar la relación con el placer y la intimidad</div>
+      <div class="for-whom-item">Comprender cómo habitarse con más verdad y amor</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ CIRCULAR ══════════════ -->
+<section id="circular" class="section">
+  <div class="container" style="text-align:center; position:relative;">
+    <span class="tag reveal" style="color:var(--rose);">¿Por qué circular?</span>
+    <div class="divider-line reveal reveal-delay-1"></div>
+    <h2 class="section-title reveal reveal-delay-2" style="color:var(--cream);">
+      Porque el crecimiento<br>no es lineal
+    </h2>
+    <p class="intro-body reveal reveal-delay-3" style="color:rgba(250,245,241,0.88); margin-top:20px;">
+      No existe un "principio" ni un "final", sino un movimiento continuo de despertar, soltar y volver a ti. Podés comenzar en cualquiera de los seis módulos. Cada uno funciona por sí solo — juntos forman una experiencia completa.
+    </p>
+    <div class="circular-pills reveal reveal-delay-4">
+      <div class="cpill">Sin orden fijo</div>
+      <div class="cpill">Entrada en cualquier módulo</div>
+      <div class="cpill">A tu propio ritmo</div>
+      <div class="cpill">Cada módulo es completo</div>
+      <div class="cpill">Sin experiencia previa</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ MÓDULOS ══════════════ -->
+<section id="modulos">
+  <div class="container-wide" style="text-align:center; padding: 120px 24px 0;">
+    <span class="tag reveal">El programa</span>
+    <div class="divider-line reveal reveal-delay-1"></div>
+    <h2 class="section-title reveal reveal-delay-2">
+      Seis puertas.<br>
+      <em style="font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic; color:var(--rose);">Entrás por donde te llame.</em>
+    </h2>
+  </div>
+
+  <div class="container-wide" style="padding: 0 24px 120px;">
+    <div class="carousel-outer">
+      <div class="carousel-track" id="carouselTrack">
+
+        <div class="card">
+          <div class="card-number">01</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Cuerpo<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">El Hogar Sagrado</span></div>
+          <p class="card-desc">El cuerpo —tantas veces castigado o ignorado— es el portal hacia toda experiencia interna. Aprendés a habitarlo como templo.</p>
+          <ul class="card-list">
+            <li>El cuerpo como territorio seguro</li>
+            <li>Vitalidad, sensibilidad y arraigo</li>
+            <li>Patrones corporales de tensión</li>
+            <li>Chakras: centros de energía</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-number">02</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Energía<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">y Polaridad</span></div>
+          <p class="card-desc">Comprender la energía femenina y masculina no es un concepto mental: es una experiencia corporal, emocional y energética.</p>
+          <ul class="card-list">
+            <li>Arquetipos de Shiva y Shakti</li>
+            <li>Magnetismo y atracción energética</li>
+            <li>Liberación de bloqueos</li>
+            <li>Polaridades del amor</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-number">03</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Respiración<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">y Goce</span></div>
+          <p class="card-desc">La respiración es la puerta de entrada a la calma, al goce y a la profundidad. Transformá tu cuerpo, sistema nervioso y sensibilidad.</p>
+          <ul class="card-list">
+            <li>Regulación del sistema nervioso</li>
+            <li>Neurotransmisores y hormonas</li>
+            <li>Liberación emocional</li>
+            <li>El placer como medicina natural</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-number">04</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Tacto<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">Consciente</span></div>
+          <p class="card-desc">Recordar cómo se siente un toque sin intención, sin exigencia, sin búsqueda. Un toque que sostiene, honra y acompaña.</p>
+          <ul class="card-list">
+            <li>El consentimiento como base</li>
+            <li>Pedir, nombrar y sostener límites</li>
+            <li>Iniciación al masaje tántrico</li>
+            <li>El corazón como puente</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-number">05</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Vínculos<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">y Límites</span></div>
+          <p class="card-desc">La forma en que me trato es la forma en que me vinculo. Exploramos qué patrones repetimos y cómo transformarlos desde el amor propio.</p>
+          <ul class="card-list">
+            <li>Patrones de apego y dependencia</li>
+            <li>Autorespeto emocional</li>
+            <li>Vínculos que nutren</li>
+            <li>Comunicación auténtica</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-number">06</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Sexualidad<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">Consciente</span></div>
+          <p class="card-desc">La sexualidad consciente es una experiencia sagrada donde cuerpo, corazón y energía se encuentran para expandir la vida.</p>
+          <ul class="card-list">
+            <li>Presencia y conexión en el encuentro</li>
+            <li>Energía erótica y expansión</li>
+            <li>Espiritualidad encarnada</li>
+            <li>Bases de la sexualidad tántrica</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="carousel-nav">
+      <button class="nav-btn" id="prevBtn" aria-label="Anterior">&#8592;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="Siguiente">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ FORMATO ══════════════ -->
+<section id="formato" class="section">
+  <div class="container" style="text-align:center; position:relative;">
+    <span class="tag reveal" style="color:var(--rose);">Lo que necesitás saber</span>
+    <div class="divider-line reveal reveal-delay-1"></div>
+    <h2 class="section-title reveal reveal-delay-2" style="color:var(--cream);">Formato</h2>
+    <div class="formato-grid reveal reveal-delay-3">
+      <div class="formato-item">
+        <div class="formato-num">6</div>
+        <div class="formato-label">Módulos<br>independientes</div>
+      </div>
+      <div class="formato-item">
+        <div class="formato-num">6h</div>
+        <div class="formato-label">Presenciales<br>por módulo</div>
+      </div>
+      <div class="formato-item">
+        <div class="formato-num">2h</div>
+        <div class="formato-label">Online<br>por módulo</div>
+      </div>
+      <div class="formato-item">
+        <div class="formato-num">∞</div>
+        <div class="formato-label">Orden<br>libre</div>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:48px; font-size:12px; color:rgba(250,245,241,0.7); letter-spacing:1.5px; text-transform:uppercase;">
+      No requiere experiencia previa · Formato vivencial, práctico y corporal
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════ XIMENA ══════════════ -->
+<section id="ximena" class="section">
+  <div class="container-wide">
+    <div class="ximena-inner">
+      <div class="ximena-visual reveal">
+        <div class="ximena-frame">
+          <img src="Foto xime.jpg" alt="Ximena Pereira — Terapeuta corporal y Formadora en Tantra" />
+        </div>
+        <div class="ximena-deco"></div>
+        <div class="ximena-deco-2"></div>
+      </div>
+      <div class="ximena-text">
+        <span class="tag reveal">Quién te acompaña</span>
+        <h2 class="ximena-name reveal reveal-delay-1">Ximena<br>Pereira</h2>
+        <p class="ximena-role reveal reveal-delay-2">Terapeuta Corporal · Sexóloga · Formadora en Tantra</p>
+        <blockquote class="ximena-quote reveal reveal-delay-3">
+          "Mi camino no empezó en los libros.<br>Empezó en mi propio cuerpo."
+        </blockquote>
+        <div class="ximena-bio reveal reveal-delay-4">
+          <p>Fue a través de la experiencia directa —no de teorías— que comprendí que habitarte plenamente es un acto de libertad, poder y verdad.</p>
+          <p>Mi enfoque es sencillo y profundo a la vez: sentir sin filtros. Ni discursos vacíos, ni fórmulas mágicas. Trabajo desde la presencia, la autenticidad y el respeto absoluto por el ritmo interno de cada persona.</p>
+          <p>Porque cuerpo, mente y energía forman un mismo camino: el de aprender a habitarte con coherencia, valentía y gozo.</p>
+        </div>
+        <div class="reveal" style="margin-top:40px; display:flex; align-items:center; flex-wrap:wrap; gap:0;">
+          <a href="#cta" class="ximena-cta">Conocé la formación →</a>
+          <a href="https://instagram.com/tantra.ximena" target="_blank" class="btn-instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            @tantra.ximena
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ BENEFICIOS ══════════════ -->
+<section id="beneficios" class="section">
+  <div class="container" style="text-align:center;">
+    <span class="tag reveal">Lo que te llevás</span>
+    <div class="divider-line reveal reveal-delay-1"></div>
+    <h2 class="section-title reveal reveal-delay-2">
+      No un diploma.<br>
+      <em style="font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic; color:var(--rose);">Una transformación.</em>
+    </h2>
+    <div class="beneficios-grid">
+      <div class="beneficio-card reveal reveal-delay-1">
+        <div class="ben-num">I</div>
+        <div class="ben-title">Paz y arraigo</div>
+        <p class="ben-desc">Mayor regulación emocional y sensación de estar presente en tu propio cuerpo, en tu propia vida.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-2">
+        <div class="ben-num">II</div>
+        <div class="ben-title">Placer consciente</div>
+        <p class="ben-desc">Una relación nueva y libre con tu placer, sin culpa y sin límites impuestos desde afuera.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-3">
+        <div class="ben-num">III</div>
+        <div class="ben-title">Vínculos auténticos</div>
+        <p class="ben-desc">Relaciones más honestas, comunicación desde el corazón y la capacidad de sostener límites sanos.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-4">
+        <div class="ben-num">IV</div>
+        <div class="ben-title">Expansión interior</div>
+        <p class="ben-desc">Mayor consciencia, amor propio y conexión con tu energía vital, erótica y espiritual.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ CTA ══════════════ -->
+<section id="cta" class="section">
+  <div class="cta-bg-orb"></div>
+  <div class="container" style="text-align:center; position:relative;">
+    <span class="tag reveal" style="color:var(--rose);">Dar el primer paso</span>
+    <div class="divider-line reveal reveal-delay-1"></div>
+    <h2 class="cta-headline reveal reveal-delay-2">
+      Atrévete a sentir.<br>
+      <em>VIVE.</em>
+    </h2>
+    <p class="cta-sub reveal reveal-delay-3">
+      Si algo en vos resonó con lo que leíste, ese no es un accidente.<br>
+      Es una señal. Escribime y hablamos sin compromiso.
+    </p>
+    <p class="cta-sub-small reveal reveal-delay-3">Respondo personalmente · Sin fórmulas · Sin presión</p>
+    <a href="https://wa.me/59892204845?text=Hola%20Ximena%2C%20me%20interesa%20conocer%20más%20sobre%20la%20Formación%20Circular%20en%20Tantra" target="_blank" class="btn-whatsapp reveal reveal-delay-4">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escribime por WhatsApp
+    </a>
+  </div>
+</section>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-name">Ximena Pereira</div>
+  <div class="footer-role">Terapeuta Corporal · Sexóloga · Formadora en Tantra</div>
+</footer>
+
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+  /* ── CURSOR ── */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+  function animateCursor() {
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      ring.style.width = '56px';
+      ring.style.height = '56px';
+      ring.style.borderColor = 'rgba(196,160,154,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(196,160,154,0.5)';
+    });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── CARRUSEL ── */
+  const track  = document.getElementById('carouselTrack');
+  const dotsEl = document.getElementById('carouselDots');
+  const cards  = track.querySelectorAll('.card');
+  let current  = 0;
+
+  function getVisible() {
+    const w = window.innerWidth;
+    if (w < 640) return 1;
+    if (w < 1000) return 2;
+    return 3;
+  }
+
+  function maxIndex() {
+    return Math.max(0, cards.length - getVisible());
+  }
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    for (let i = 0; i <= maxIndex(); i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === current ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(index, maxIndex()));
+    // Calcula el ancho real de la card incluyendo el gap
+    const cardWidth = cards[0].getBoundingClientRect().width + 24;
+    track.style.transform = `translateX(-${current * cardWidth}px)`;
+    buildDots();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+  window.addEventListener('resize', () => {
+    current = Math.min(current, maxIndex());
+    goTo(current);
+  });
+
+  buildDots();
+
+  /* ── SWIPE TÁCTIL ── */
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let isDragging = false;
+
+  track.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    isDragging = true;
+  }, { passive: true });
+
+  track.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    const dx = Math.abs(e.touches[0].clientX - touchStartX);
+    const dy = Math.abs(e.touches[0].clientY - touchStartY);
+    // Si el swipe es más horizontal que vertical, previene el scroll de página
+    if (dx > dy) e.preventDefault();
+  }, { passive: false });
+
+  track.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+  });
+</script>
+</body>
+</html>
