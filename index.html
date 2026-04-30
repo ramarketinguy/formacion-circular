@@ -28,7 +28,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
       color: var(--charcoal);
-      background: var(--charcoal);
+      background: var(--cream);
       overflow-x: hidden;
     }
 
@@ -75,11 +75,11 @@
     .container { max-width: 900px; margin: 0 auto; }
     .container-wide { max-width: 1160px; margin: 0 auto; }
     .tag {
-      font-size: 9px;
-      letter-spacing: 5px;
+      font-size: 11px;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--rose);
-      font-weight: 500;
+      color: var(--rose-deep);
+      font-weight: 600;
       display: block;
     }
     .divider-line {
@@ -114,7 +114,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: var(--charcoal);
+      background: var(--cream);
       overflow: hidden;
     }
     .hero-bg canvas {
@@ -177,10 +177,10 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(26,18,16,0.3) 0%,
-        rgba(26,18,16,0) 30%,
-        rgba(26,18,16,0) 60%,
-        rgba(26,18,16,0.7) 100%
+        rgba(250,245,241,0.3) 0%,
+        rgba(250,245,241,0) 30%,
+        rgba(250,245,241,0) 60%,
+        rgba(250,245,241,0.7) 100%
       );
     }
 
@@ -203,7 +203,7 @@
       line-height: 0.95;
       letter-spacing: 6px;
       text-transform: uppercase;
-      color: var(--cream);
+      color: var(--charcoal);
       margin-bottom: 12px;
       opacity: 0;
       animation: fadeUp 1.2s 0.5s forwards;
@@ -218,7 +218,7 @@
     }
     .hero-subtitle {
       font-size: clamp(13px, 1.8vw, 16px);
-      color: rgba(250,245,241,0.85);
+      color: rgba(26,18,16,0.8);
       max-width: 420px;
       margin: 32px auto 56px;
       letter-spacing: 0.5px;
@@ -273,7 +273,7 @@
       display: inline-block;
       padding: 15px 40px;
       border: 1px solid rgba(196,160,154,0.5);
-      color: rgba(250,245,241,0.7);
+      color: rgba(26,18,16,0.7);
       font-family: 'Montserrat', sans-serif;
       font-size: 10px;
       font-weight: 400;
@@ -282,7 +282,7 @@
       text-decoration: none;
       transition: border-color 0.3s, color 0.3s;
     }
-    .btn-ghost:hover { border-color: var(--rose); color: var(--cream); }
+    .btn-ghost:hover { border-color: var(--charcoal); color: var(--cream); background: var(--charcoal); }
 
     /* Animación sutil hero title */
     @keyframes heroFloat {
@@ -406,7 +406,7 @@
        CIRCULAR
     ════════════════════════════════ */
     #circular {
-      background: var(--charcoal);
+      background: var(--blush);
       position: relative;
       overflow: hidden;
       text-align: center;
@@ -424,8 +424,8 @@
       pointer-events: none;
       letter-spacing: -20px;
     }
-    #circular .section-title { color: #FAF5F1; }
-    #circular .intro-body { color: rgba(250,245,241,0.88); }
+    #circular .section-title { color: var(--charcoal); }
+    #circular .intro-body { color: rgba(26,18,16,0.8); }
     .circular-pills {
       display: flex;
       flex-wrap: wrap;
@@ -436,10 +436,10 @@
     }
     .cpill {
       padding: 12px 28px;
-      border: 1px solid rgba(196,160,154,0.35);
+      border: 1px solid rgba(158,110,104,0.3);
       font-size: 11px;
       letter-spacing: 2px;
-      color: rgba(250,245,241,0.78);
+      color: rgba(26,18,16,0.7);
       text-transform: uppercase;
       transition: border-color 0.3s, color 0.3s, background 0.3s;
       cursor: default;
@@ -603,7 +603,7 @@
        FORMATO
     ════════════════════════════════ */
     #formato {
-      background: var(--charcoal);
+      background: var(--cream);
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -616,7 +616,7 @@
       background: radial-gradient(circle, rgba(196,160,154,0.08) 0%, transparent 60%);
       pointer-events: none;
     }
-    #formato .section-title { color: var(--cream); }
+    #formato .section-title { color: var(--charcoal); }
     .formato-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -626,13 +626,13 @@
       position: relative;
     }
     .formato-item {
-      background: var(--charcoal);
+      background: var(--cream);
       padding: 52px 28px;
       position: relative;
       overflow: hidden;
       transition: background 0.4s;
     }
-    .formato-item:hover { background: #231A18; }
+    .formato-item:hover { background: var(--blush); }
     .formato-num {
       font-family: 'Cormorant Garamond', serif;
       font-size: 64px;
@@ -648,9 +648,12 @@
       font-size: 10px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: rgba(250,245,241,0.88);
-      font-weight: 400;
+      color: var(--charcoal);
+      font-weight: 600;
       line-height: 1.6;
+    }
+    .formato-grid {
+      background: rgba(196,160,154,0.1);
     }
 
     /* ════════════════════════════════
@@ -670,22 +673,14 @@
       position: relative;
     }
     .ximena-frame {
-      aspect-ratio: 3/4;
-      background: linear-gradient(145deg, var(--blush) 0%, #E0CEC8 100%);
+      background: var(--cream);
       position: relative;
-      overflow: hidden;
     }
     .ximena-frame img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      width: 100%; height: auto;
       display: block;
-    }
-    .ximena-frame::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, transparent 55%, rgba(26,18,16,0.25) 100%);
+      filter: contrast(1.08) brightness(1.03) saturate(1.1);
+      image-rendering: -webkit-optimize-contrast;
     }
     /* Decoración geométrica */
     .ximena-deco {
@@ -716,10 +711,11 @@
     .ximena-role {
       font-size: 10px;
       letter-spacing: 2.5px;
-      color: var(--rose);
+      color: var(--charcoal);
       text-transform: uppercase;
       margin-bottom: 40px;
-      font-weight: 400;
+      font-weight: 600;
+      opacity: 0.8;
     }
     .ximena-quote {
       font-family: 'Cormorant Garamond', serif;
@@ -847,7 +843,7 @@
        CTA FINAL
     ════════════════════════════════ */
     #cta {
-      background: var(--charcoal);
+      background: var(--blush);
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -869,7 +865,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(40px, 7vw, 88px);
       font-weight: 300;
-      color: var(--cream);
+      color: var(--charcoal);
       line-height: 1.05;
       letter-spacing: 2px;
       margin-bottom: 28px;
@@ -881,7 +877,7 @@
     }
     .cta-sub {
       font-size: 16px;
-      color: rgba(250,245,241,0.88);
+      color: rgba(26,18,16,0.8);
       margin-bottom: 20px;
       max-width: 480px;
       margin-left: auto;
@@ -891,11 +887,15 @@
     }
     .cta-sub-small {
       font-size: 13px;
-      color: rgba(250,245,241,0.65);
+      color: rgba(26,18,16,0.6);
       margin-bottom: 52px;
       letter-spacing: 0.5px;
     }
     /* Botón WhatsApp */
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(37,211,102,0.25); }
+      50% { transform: scale(1.03); box-shadow: 0 12px 48px rgba(37,211,102,0.4); }
+    }
     .btn-whatsapp {
       display: inline-flex;
       align-items: center;
@@ -913,6 +913,7 @@
       overflow: hidden;
       transition: transform 0.3s, box-shadow 0.3s;
       box-shadow: 0 8px 32px rgba(37,211,102,0.25);
+      animation: breathe 3s ease-in-out infinite;
     }
     .btn-whatsapp:hover {
       transform: translateY(-3px);
@@ -928,24 +929,27 @@
        FOOTER
     ════════════════════════════════ */
     footer {
-      background: #120D0C;
+      background: var(--cream);
       padding: 48px 24px;
       text-align: center;
+      border-top: 1px solid rgba(196,160,154,0.2);
     }
     .footer-name {
       font-family: 'Cormorant Garamond', serif;
       font-size: 28px;
       font-weight: 300;
       letter-spacing: 8px;
-      color: rgba(250,245,241,0.6);
+      color: var(--charcoal);
       text-transform: uppercase;
       margin-bottom: 10px;
     }
     .footer-role {
-      font-size: 9px;
+      font-size: 10px;
       letter-spacing: 3px;
-      color: rgba(196,160,154,0.5);
+      color: var(--charcoal);
+      opacity: 0.8;
       text-transform: uppercase;
+      font-weight: 600;
     }
 
     /* ════════════════════════════════
@@ -969,6 +973,61 @@
       #cursor, #cursor-ring { display: none; }
       body { cursor: auto; }
       .btn-instagram { margin-top: 16px; }
+    }
+    .testimonios-wrapper {
+      position: relative;
+      max-width: 100vw;
+      margin: 0 auto;
+    }
+    .testimonios-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 24px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+    .testimonios-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .t-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-70%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(250,245,241,0.95);
+      border: 1px solid rgba(196,160,154,0.3);
+      color: var(--charcoal);
+      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .t-btn:hover { background: var(--cream); border-color: var(--rose); color: var(--rose-dark); }
+    .t-btn.t-prev { left: -22px; }
+    .t-btn.t-next { right: -22px; }
+    @media (max-width: 639px) {
+      .t-btn.t-prev { left: -10px; width: 36px; height: 36px; }
+      .t-btn.t-next { right: -10px; width: 36px; height: 36px; }
+    }
+    .testimonial-img {
+      height: auto;
+      width: 280px;
+      max-width: 75vw;
+      max-height: 420px;
+      object-fit: contain;
+      border-radius: 8px;
+      flex-shrink: 0;
+      scroll-snap-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    @media (max-width: 639px) {
+      .testimonial-img { width: 80vw; max-height: 380px; }
     }
   </style>
 </head>
@@ -1068,11 +1127,11 @@
   <div class="container" style="text-align:center; position:relative;">
     <span class="tag reveal" style="color:var(--rose);">¿Por qué circular?</span>
     <div class="divider-line reveal reveal-delay-1"></div>
-    <h2 class="section-title reveal reveal-delay-2" style="color:var(--cream);">
+    <h2 class="section-title reveal reveal-delay-2" style="color:var(--charcoal);">
       Porque el crecimiento<br>no es lineal
     </h2>
-    <p class="intro-body reveal reveal-delay-3" style="color:rgba(250,245,241,0.88); margin-top:20px;">
-      No existe un "principio" ni un "final", sino un movimiento continuo de despertar, soltar y volver a ti. Podés comenzar en cualquiera de los seis módulos. Cada uno funciona por sí solo — juntos forman una experiencia completa.
+    <p class="intro-body reveal reveal-delay-3" style="color:rgba(26,18,16,0.8); margin-top:20px;">
+      No existe un "principio" ni un "final", sino un movimiento continuo de despertar, soltar y volver a ti. Podés comenzar en cualquiera de los ocho módulos. Cada uno funciona por sí solo — juntos forman una experiencia completa.
     </p>
     <div class="circular-pills reveal reveal-delay-4">
       <div class="cpill">Sin orden fijo</div>
@@ -1091,7 +1150,7 @@
     <span class="tag reveal">El programa</span>
     <div class="divider-line reveal reveal-delay-1"></div>
     <h2 class="section-title reveal reveal-delay-2">
-      Seis puertas.<br>
+      Ocho puertas.<br>
       <em style="font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic; color:var(--rose);">Entrás por donde te llame.</em>
     </h2>
   </div>
@@ -1102,6 +1161,19 @@
 
         <div class="card">
           <div class="card-number">01</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Introducción<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">al Tantra</span></div>
+          <p class="card-desc">Fundamentos del camino tántrico, creencias y miradas. El inicio de tu propia experiencia directa.</p>
+          <ul class="card-list">
+            <li>Fundamentos del camino</li>
+            <li>Meditación y presencia</li>
+            <li>Creencias y miradas</li>
+            <li>Prácticas de iniciación</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-number">02</div>
           <div class="card-mod">Módulo</div>
           <div class="card-title">Cuerpo<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">El Hogar Sagrado</span></div>
           <p class="card-desc">El cuerpo —tantas veces castigado o ignorado— es el portal hacia toda experiencia interna. Aprendés a habitarlo como templo.</p>
@@ -1114,7 +1186,7 @@
         </div>
 
         <div class="card">
-          <div class="card-number">02</div>
+          <div class="card-number">03</div>
           <div class="card-mod">Módulo</div>
           <div class="card-title">Energía<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">y Polaridad</span></div>
           <p class="card-desc">Comprender la energía femenina y masculina no es un concepto mental: es una experiencia corporal, emocional y energética.</p>
@@ -1127,7 +1199,7 @@
         </div>
 
         <div class="card">
-          <div class="card-number">03</div>
+          <div class="card-number">04</div>
           <div class="card-mod">Módulo</div>
           <div class="card-title">Respiración<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">y Goce</span></div>
           <p class="card-desc">La respiración es la puerta de entrada a la calma, al goce y a la profundidad. Transformá tu cuerpo, sistema nervioso y sensibilidad.</p>
@@ -1140,7 +1212,7 @@
         </div>
 
         <div class="card">
-          <div class="card-number">04</div>
+          <div class="card-number">05</div>
           <div class="card-mod">Módulo</div>
           <div class="card-title">Tacto<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">Consciente</span></div>
           <p class="card-desc">Recordar cómo se siente un toque sin intención, sin exigencia, sin búsqueda. Un toque que sostiene, honra y acompaña.</p>
@@ -1153,7 +1225,7 @@
         </div>
 
         <div class="card">
-          <div class="card-number">05</div>
+          <div class="card-number">06</div>
           <div class="card-mod">Módulo</div>
           <div class="card-title">Vínculos<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">y Límites</span></div>
           <p class="card-desc">La forma en que me trato es la forma en que me vinculo. Exploramos qué patrones repetimos y cómo transformarlos desde el amor propio.</p>
@@ -1166,7 +1238,7 @@
         </div>
 
         <div class="card">
-          <div class="card-number">06</div>
+          <div class="card-number">07</div>
           <div class="card-mod">Módulo</div>
           <div class="card-title">Sexualidad<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">Consciente</span></div>
           <p class="card-desc">La sexualidad consciente es una experiencia sagrada donde cuerpo, corazón y energía se encuentran para expandir la vida.</p>
@@ -1175,6 +1247,19 @@
             <li>Energía erótica y expansión</li>
             <li>Espiritualidad encarnada</li>
             <li>Bases de la sexualidad tántrica</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-number">08</div>
+          <div class="card-mod">Módulo</div>
+          <div class="card-title">Erotismo<br><span style="font-weight:300;font-size:18px;color:var(--warm-gray);">Místico</span></div>
+          <p class="card-desc">El erotismo como dimensión profunda de la energía vital. Una fuerza creativa y transformadora vivida con conciencia.</p>
+          <ul class="card-list">
+            <li>Erotismo y energía vital</li>
+            <li>Sensibilidad en la experiencia erótica</li>
+            <li>Meditación y expansión</li>
+            <li>Integración del camino</li>
           </ul>
         </div>
 
@@ -1190,6 +1275,28 @@
 </section>
 
 
+<!-- ══════════════ MOMENTOS ══════════════ -->
+<section id="momentos" class="section" style="background: var(--cream); padding-top: 0;">
+  <div class="container-wide">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+      <div class="reveal" style="aspect-ratio: 1/1; overflow: hidden; background: var(--blush); position: relative;">
+        <img src="Fotos/IMG_8082.jpg" alt="Momento de danza y conexión" style="width:100%; height:100%; object-fit:cover;" />
+        <p style="position:absolute; bottom:20px; left:20px; color:white; font-size:10px; letter-spacing:2px; text-transform:uppercase; background:rgba(0,0,0,0.2); padding:5px 10px;">Experiencia</p>
+      </div>
+      <div class="reveal reveal-delay-1" style="aspect-ratio: 1/1; overflow: hidden; background: var(--blush); position: relative;">
+        <img src="Fotos/IMG_8549.jpg" alt="Conexión con la naturaleza" style="width:100%; height:100%; object-fit:cover;" />
+        <p style="position:absolute; bottom:20px; left:20px; color:white; font-size:10px; letter-spacing:2px; text-transform:uppercase; background:rgba(0,0,0,0.2); padding:5px 10px;">Transformación</p>
+      </div>
+      <div class="reveal reveal-delay-2" style="aspect-ratio: 1/1; overflow: hidden; background: var(--blush); position: relative;">
+        <img src="Fotos/IMG_8200.jpg" alt="Abrazo y comunidad" style="width:100%; height:100%; object-fit:cover;" />
+        <p style="position:absolute; bottom:20px; left:20px; color:white; font-size:10px; letter-spacing:2px; text-transform:uppercase; background:rgba(0,0,0,0.2); padding:5px 10px;">Comunidad</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
 <!-- ══════════════ FORMATO ══════════════ -->
 <section id="formato" class="section">
   <div class="container" style="text-align:center; position:relative;">
@@ -1198,7 +1305,7 @@
     <h2 class="section-title reveal reveal-delay-2" style="color:var(--cream);">Formato</h2>
     <div class="formato-grid reveal reveal-delay-3">
       <div class="formato-item">
-        <div class="formato-num">6</div>
+        <div class="formato-num">8</div>
         <div class="formato-label">Módulos<br>independientes</div>
       </div>
       <div class="formato-item">
@@ -1221,13 +1328,52 @@
 </section>
 
 
+<!-- ══════════════ TESTIMONIO ══════════════ -->
+<section id="testimonio" class="section" style="background: var(--blush); text-align: center;">
+  <div class="container">
+    <span class="tag reveal">Voces que inspiran</span>
+    <div class="divider-line reveal reveal-delay-1"></div>
+    <h2 class="section-title reveal reveal-delay-2" style="color:var(--charcoal);">
+      Un viaje que se<br>
+      <em style="font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic; color:var(--rose-dark);">expande.</em>
+    </h2>
+    <p class="intro-body reveal reveal-delay-3" style="color:rgba(26,18,16,0.8); margin-top:20px; font-size: 15px;">
+      Una vez que te acercas al mundo del Tantra, querés profundizar más. El camino no termina, es continuo. Escuchá la experiencia de quienes ya han comenzado a habitarse con más verdad y libertad.
+    </p>
+    
+    <div class="reveal reveal-delay-4" style="margin-top: 50px; position: relative; max-width: 320px; margin-left: auto; margin-right: auto; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(26,18,16,0.15);">
+      <video src="Testimonios/Testimonio taller y formación(1).mp4?v=3" controls preload="metadata" style="width: 100%; display: block; border-radius: 12px; background: #000;"></video>
+    </div>
+
+    <!-- Carrusel de testimonios estáticos -->
+    <div class="reveal" style="margin-top: 80px;">
+      <h3 style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose-dark); margin-bottom: 32px;">Lo que dicen quienes ya lo vivieron</h3>
+      <div class="testimonios-wrapper">
+        <button class="t-btn t-prev" onclick="document.getElementById('t-scroll').scrollBy({ left: -300, behavior: 'smooth' });">&#10094;</button>
+        <div class="testimonios-scroll" id="t-scroll">
+          <img src="Testimonios/Testimonio 1.png" alt="Testimonio 1" class="testimonial-img" />
+          <img src="Testimonios/Testimonio 2.png" alt="Testimonio 2" class="testimonial-img" />
+          <img src="Testimonios/Testimonio 3.png" alt="Testimonio 3" class="testimonial-img" />
+          <img src="Testimonios/Testimonio 4.png" alt="Testimonio 4" class="testimonial-img" />
+          <img src="Testimonios/Testimonio 5.png" alt="Testimonio 5" class="testimonial-img" />
+          <img src="Testimonios/Testimonio 6.png" alt="Testimonio 6" class="testimonial-img" />
+          <img src="Testimonios/Testimonio 7.png" alt="Testimonio 7" class="testimonial-img" />
+          <img src="Testimonios/Testimonio 8.png" alt="Testimonio 8" class="testimonial-img" />
+        </div>
+        <button class="t-btn t-next" onclick="document.getElementById('t-scroll').scrollBy({ left: 300, behavior: 'smooth' });">&#10095;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ══════════════ XIMENA ══════════════ -->
 <section id="ximena" class="section">
   <div class="container-wide">
     <div class="ximena-inner">
       <div class="ximena-visual reveal">
         <div class="ximena-frame">
-          <img src="Foto xime.jpg" alt="Ximena Pereira — Terapeuta corporal y Formadora en Tantra" />
+          <img src="Fotos/Foto perfil xime.jpeg" alt="Ximena Pereira — Terapeuta corporal y Formadora en Tantra" />
         </div>
         <div class="ximena-deco"></div>
         <div class="ximena-deco-2"></div>
@@ -1240,6 +1386,7 @@
           "Mi camino no empezó en los libros.<br>Empezó en mi propio cuerpo."
         </blockquote>
         <div class="ximena-bio reveal reveal-delay-4">
+          <p>Me formé en reconocidas escuelas de <strong>Barcelona, Ibiza y Madrid</strong>, donde profundicé en el arte del Tantra y la terapia corporal.</p>
           <p>Fue a través de la experiencia directa —no de teorías— que comprendí que habitarte plenamente es un acto de libertad, poder y verdad.</p>
           <p>Mi enfoque es sencillo y profundo a la vez: sentir sin filtros. Ni discursos vacíos, ni fórmulas mágicas. Trabajo desde la presencia, la autenticidad y el respeto absoluto por el ritmo interno de cada persona.</p>
           <p>Porque cuerpo, mente y energía forman un mismo camino: el de aprender a habitarte con coherencia, valentía y gozo.</p>
@@ -1263,8 +1410,7 @@
     <span class="tag reveal">Lo que te llevás</span>
     <div class="divider-line reveal reveal-delay-1"></div>
     <h2 class="section-title reveal reveal-delay-2">
-      No un diploma.<br>
-      <em style="font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic; color:var(--rose);">Una transformación.</em>
+      <em style="font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic; color:var(--rose);">Es una transformación.</em>
     </h2>
     <div class="beneficios-grid">
       <div class="beneficio-card reveal reveal-delay-1">
